@@ -18,6 +18,11 @@ SELF="$(readlink -f "${BASH_SOURCE[0]}")"
 TREE="$(cd "$(dirname "$SELF")" && pwd)"
 NORF="$TREE/pont/norf.py"
 RUN="${NO_RF_RUN:-/tmp/no_rf}"
+# [2026-12-06] the interface Osmocom <-> phone (interface repository): PONT_UL_RAW_TCH and the rest,
+# the environment first, then /etc/default/osmo-interface, then its defaults. dspcon and qosmocon read the same.
+INTERFACE="$(command -v interface || echo "${GSM_ROOT:-/opt/GSM}/interface/interface")"
+if [ -x "$INTERFACE" ]; then eval "$("$INTERFACE" env)"
+else echo "no_rf : commande interface absente ($INTERFACE) : réglages du pont par défaut (PONT_UL_RAW_TCH...)" >&2; fi
 
 pid_de()  { local p; p="$(cat "$RUN/$1.pid" 2>/dev/null)"; case "$p" in ''|0|*[!0-9]*) return 1 ;; esac
             kill -0 "$p" 2>/dev/null && echo "$p"; }

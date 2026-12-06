@@ -18,6 +18,17 @@ Inspired by **fake_trx** by fixeria (Vadim Yanitskiy), osmocom-bb `src/target/tr
     no_rf --status | --stop
     norf -n pont          # the command norf would run
 
+## Packages (.deb, Ubuntu 24.04)
+
+No `no_rf` package of the bench yet (`osmo-operator/packaging/build-debs.sh pont` builds it,
+into `/opt/GSM/no_rf/pont`; not published). The old `pont` package
+(https://github.com/bbaranoff/osmo-operator/releases/download/debs-banc/pont_0.1%2Bgit20261121.ec35446_all.deb)
+predates the split: it installs into `/opt/GSM/osmo-operator/pont`, do not use it with this repository.
+
+Osmocom's package, the original this bridge comes from: `osmocom-bb-trx-toolkit` (fake_trx, trx_sniff...),
+https://downloads.osmocom.org/packages/osmocom:/latest/xUbuntu_24.04/amd64/osmocom-bb-trx-toolkit_0.2.0_amd64.deb
+(apt source: see the operator README). It links osmo-bts-trx to trxcon, not to the emulated Calypso.
+
 The network is started by `operator`, the phone by hand: `dspcon`, `qosmocon`, `mobile`.
 Both network and bridge: `op_norf` (operator repository).
 
