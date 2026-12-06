@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # pont.py - the bridge of the GRGSM setup (gr-gsm layer 1 inside QEMU).
 #
+# Inspired by fake_trx by fixeria (Vadim Yanitskiy): osmocom-bb, src/target/trx_toolkit
+# (fake_trx.py, transceiver.py, data_msg.py, burst_fwd.py), the TRX bridge between osmo-bts-trx
+# and trxcon that this bridge takes its idea from: TRXC/TRXD on 5700-5702, bursts by frame number.
+#
 # The bridge has two entry points on the same package:
 #   pont.py           grgsm setup: QEMU receives the L2 blocks as GSMTAP
 #                     (4730/4731), the bridge deciphers A5 for it.
