@@ -20,9 +20,13 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dpkg-dev debhelper
       - name: make deb
         run: make deb
-      - name: Install it (the package stands alone)
+      - name: The package it depends on (osmo-banc-interface, from its own repository)
         run: |
-          sudo apt-get install -y ./dist/osmo-banc-no-rf_*.deb
+          git clone --depth 1 https://github.com/${{ github.repository_owner }}/interface ../interface
+          make -C ../interface deb
+      - name: Install it (with osmo-banc-interface)
+        run: |
+          sudo apt-get install -y ../interface/dist/osmo-banc-interface_*.deb ./dist/osmo-banc-no-rf_*.deb
           dpkg -L osmo-banc-no-rf | head -20
       - uses: actions/upload-artifact@v4
         with:
